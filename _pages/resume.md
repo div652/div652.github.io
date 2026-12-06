@@ -3,7 +3,7 @@ layout: page
 permalink: /resume/
 title: Full Resume
 description: A comprehensive record of my academic, professional, and personal achievements.
-nav: true
+nav: false
 nav_order: 6
 ---
 

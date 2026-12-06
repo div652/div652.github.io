@@ -1,0 +1,13 @@
+{%- comment -%} Category filter chips. Param: target (id of the element whose [data-cat] children are filtered) {%- endcomment -%}
+<div class="pf-chips" data-pf-filter="{{ include.target }}" role="group" aria-label="Filter projects by area">
+  <button type="button" class="pf-chip active" data-cat="all">
+    All <span>{{ site.data.projects | size }}</span>
+  </button>
+  {%- for c in site.data.project_categories -%}
+    {%- assign n = site.data.projects | where: 'category', c.key | size -%}
+    <button type="button" class="pf-chip" data-cat="{{ c.key }}" style="--pf-cat: {{ c.color }}">
+      {{ c.name }}
+      <span>{{ n }}</span>
+    </button>
+  {%- endfor -%}
+</div>

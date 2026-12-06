@@ -1,0 +1,86 @@
+---
+layout: default
+---
+{%- comment -%}
+  Research-portfolio home page ("option B", Dec 2026).
+  Content comes from the page front matter (_pages/about.md) and _data/{projects,project_categories,experience,honors}.yml.
+{%- endcomment -%}
+<div class="post pf-home">
+  <section class="pf-hero">
+    <div class="pf-hero-text">
+      <h1 class="post-title pf-name">
+        <span class="font-weight-bold">{{ site.first_name }}</span>
+        {{ site.last_name }}
+      </h1>
+      <p class="pf-thesis">{{ page.thesis }}</p>
+      <div class="pf-hero-role">{{ page.subtitle }}</div>
+      <div class="pf-hero-links">
+        {%- for l in page.hero_links -%}
+          <a
+            class="pf-chip-link"
+            href="{{ l.url | relative_url }}"
+            {% if l.url contains '://' %}
+              target="_blank" rel="noopener"
+            {% endif %}
+          >
+            <i class="{{ l.icon }}"></i> {{ l.name }}
+          </a>
+        {%- endfor -%}
+      </div>
+    </div>
+    {%- if page.profile.image -%}
+      <div class="pf-hero-photo">
+        {% assign profile_image_path = page.profile.image | prepend: 'assets/img/' %}
+        {% include figure.liquid loading="eager" path=profile_image_path class="img-fluid z-depth-1 rounded" alt=page.profile.alt sizes="220px" cache_bust=true %}
+      </div>
+    {%- endif -%}
+  </section>
+
+  {%- if page.now -%}
+    <div class="pf-now"><b>Now:</b> {{ page.now }}</div>
+  {%- endif -%}
+
+  <article class="pf-about">{{ content }}</article>
+
+  <h2 class="pf-h2" id="featured">featured work</h2>
+  {% include portfolio/featured.liquid %}
+
+  {%- if page.announcements and page.announcements.enabled -%}
+    <h2 class="pf-h2"><a href="{{ '/news/' | relative_url }}" style="color: inherit">news</a></h2>
+    {% include news.liquid limit=true %}
+  {%- endif -%}
+
+  <h2 class="pf-h2" id="experience">experience</h2>
+  {% include portfolio/timeline.liquid %}
+
+  <h2 class="pf-h2" id="all-projects">all projects <a class="pf-h2-aside" href="{{ '/projects/' | relative_url }}">as cards →</a></h2>
+  {% include portfolio/filter_chips.liquid target="pf-rows" %}
+  {% include portfolio/project_rows.liquid %}
+
+  {%- if page.selected_papers -%}
+    <h2 class="pf-h2"><a href="{{ '/publications/' | relative_url }}" style="color: inherit">publications</a></h2>
+    {% include selected_papers.liquid %}
+  {%- endif -%}
+
+  <h2 class="pf-h2" id="honors">honors</h2>
+  <ul class="pf-honors">
+    {%- for h in site.data.honors -%}
+      <li>
+        <span class="pf-honor-year">{{ h.year }}</span> {{ h.text }}
+      </li>
+    {%- endfor -%}
+  </ul>
+
+  {%- if page.latest_posts and page.latest_posts.enabled -%}
+    <h2 class="pf-h2"><a href="{{ '/blog/' | relative_url }}" style="color: inherit">latest notes</a></h2>
+    {% include latest_posts.liquid %}
+  {%- endif -%}
+
+  {%- if page.social -%}
+    <div class="social">
+      <div class="contact-icons">{% social_links %}</div>
+      <div class="contact-note">{{ site.contact_note }}</div>
+    </div>
+  {%- endif -%}
+</div>
+<script src="{{ '/assets/js/portfolio-filter.js' | relative_url | bust_file_cache }}" defer></script>

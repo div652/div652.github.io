@@ -1,0 +1,6 @@
+{%- comment -%} Headline-number block. Params: p, cat (category entry) {%- endcomment -%}
+<div class="pf-stat" style="--pf-cat: {{ include.cat.color }}">
+  <div class="pf-stat-cat">{{ include.cat.name }}</div>
+  <div class="pf-stat-big">{{ include.p.stat }}</div>
+  <div class="pf-stat-cap">{{ include.p.stat_caption }}</div>
+</div>

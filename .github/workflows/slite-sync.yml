@@ -1,0 +1,44 @@
+# Publishes Slite notes that are shared to the web as native posts (see bin/slite_sync.py).
+# Needs the repository secret SLITE_API_KEY (Slite: Settings > API).
+name: Slite sync
+
+on:
+  schedule:
+    - cron: "30 1 * * *" # daily, 07:00 IST
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write # to start the deploy workflow after a sync commit
+
+concurrency:
+  group: slite-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Sync public notes
+        env:
+          SLITE_API_KEY: ${{ secrets.SLITE_API_KEY }}
+        run: python bin/slite_sync.py
+      - name: Commit and deploy if anything changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -A _posts/notes assets/img/notes
+          if git diff --cached --quiet; then
+            echo "No note changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "notes: sync from Slite"
+          git push
+          # Pushes made with GITHUB_TOKEN do not trigger other workflows, so start the deploy explicitly.
+          gh workflow run deploy.yml --ref "${GITHUB_REF_NAME}"

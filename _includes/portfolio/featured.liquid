@@ -1,0 +1,26 @@
+{%- comment -%} Featured work on the home page: projects with featured: true, in file order. {%- endcomment -%}
+{%- assign featured = site.data.projects | where: 'featured', true -%}
+<div class="pf-featured">
+  {%- for p in featured -%}
+    {%- assign cat = site.data.project_categories | where: 'key', p.category | first -%}
+    <div class="pf-feat" id="feat-{{ p.id }}">
+      {% include portfolio/stat.liquid p=p cat=cat %}
+      <div class="pf-feat-body">
+        <h3 class="pf-card-title">
+          {%- if p.page -%}
+            <a href="{{ p.page | relative_url }}">{{ p.title }}</a>
+          {%- else -%}
+            {{ p.title }}
+          {%- endif -%}
+        </h3>
+        <div class="pf-meta">{{ p.year }} · {{ cat.name }}</div>
+        {% include portfolio/tags.liquid p=p %}
+        <p class="pf-summary">{{ p.summary }}</p>
+        {%- if p.result -%}
+          <p class="pf-result">{{ p.result }}</p>
+        {%- endif -%}
+        {% include portfolio/links.liquid p=p show_page=true %}
+      </div>
+    </div>
+  {%- endfor -%}
+</div>

@@ -1,0 +1,23 @@
+{%- comment -%} Compact, filterable list of every project (home page). Grouped by category order, newest first. {%- endcomment -%}
+<div class="pf-rows" id="pf-rows">
+  {%- for c in site.data.project_categories -%}
+    {%- assign items = site.data.projects | where: 'category', c.key | sort: 'sort' | reverse -%}
+    {%- for p in items -%}
+      <div class="pf-row" data-cat="{{ p.category }}" style="--pf-cat: {{ c.color }}">
+        <div class="pf-row-year">{{ p.year }}</div>
+        <div class="pf-row-main">
+          <div class="pf-row-title">
+            {%- if p.page -%}
+              <a href="{{ p.page | relative_url }}">{{ p.title }}</a>
+            {%- else -%}
+              {{ p.title }}
+            {%- endif -%}
+            <span class="pf-row-stat">{{ p.stat }}</span>
+          </div>
+          <div class="pf-row-summary">{{ p.summary }}</div>
+        </div>
+        {% include portfolio/links.liquid p=p show_page=false %}
+      </div>
+    {%- endfor -%}
+  {%- endfor -%}
+</div>

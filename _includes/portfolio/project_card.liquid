@@ -1,0 +1,20 @@
+{%- comment -%} Grid card used on /projects/. Params: p, cat {%- endcomment -%}
+<div class="pf-card" id="{{ include.p.id }}" data-cat="{{ include.p.category }}">
+  {% include portfolio/stat.liquid p=include.p cat=include.cat %}
+  <div class="pf-card-body">
+    <h3 class="pf-card-title">
+      {%- if include.p.page -%}
+        <a href="{{ include.p.page | relative_url }}">{{ include.p.title }}</a>
+      {%- else -%}
+        {{ include.p.title }}
+      {%- endif -%}
+      <span class="pf-year">{{ include.p.year }}</span>
+    </h3>
+    {% include portfolio/tags.liquid p=include.p %}
+    <p class="pf-summary">{{ include.p.summary }}</p>
+    {%- if include.p.result -%}
+      <p class="pf-result">{{ include.p.result }}</p>
+    {%- endif -%}
+    {% include portfolio/links.liquid p=include.p show_page=true %}
+  </div>
+</div>

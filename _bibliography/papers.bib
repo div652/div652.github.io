@@ -1,23 +1,39 @@
 ---
 ---
 
-@inproceedings{agarwal2026nscl,
-  abbr={ICRA},
-  title={Neuro-Symbolic Concept Learner (NSCL)},
-  author={Agarwal, Divyanshu and Singla, Parag},
-  booktitle={IEEE International Conference on Robotics and Automation (ICRA)},
-  year={2026},
+@inproceedings{kalithasan2025spg,
+  abbr={ICML-W},
+  bibtex_show={true},
+  title={Sketch-Plan-Generalize: Learning and Planning with Neuro-Symbolic Programmatic Representations for Inductive Spatial Concepts},
+  author={Kalithasan, Namasivayam and Sachdeva, Sachit and Singh, Himanshu Gaurav and Bindal, Vishal and Tuli, Arnav and Panjeta, Gurarmaan Singh and Vora, Harsh Himanshu and Agarwal, Divyanshu and Paul, Rohan and Singla, Parag},
+  booktitle={ICML 2025 Workshop on Programmatic Representations for Agent Learning},
+  year={2025},
+  arxiv={2404.07774},
+  website={/projects/sketch-plan-generalize/},
   selected={true},
-  annotation={* Under Review},
-  abstract={Built an end-to-end AI model to learn 20+ inductively generalisable concepts from few-shot demonstrations. Utilized PyBullet simulator for task simulations and built a neural-only baseline by repurposing a diffusion model.}
+  abstract={Learns inductive spatial concepts such as towers and staircases from a few robot demonstrations: an LLM sketches the concept, Monte Carlo tree search finds grounded actions, and an LLM generalises the plan into a reusable program. Generalises to larger, unseen structures far better than GPT-4, GPT-4V and diffusion baselines.}
 }
 
-@article{agarwal2024prophet,
-  abbr={Research},
-  title={Prophet Inequalities and Online Selection Algorithms},
-  author={Agarwal, Divyanshu and Chiplunkar, Ashish and Vaish, Rohit},
-  journal={Undergraduate Research, IIT Delhi},
+@techreport{agarwal2024semionline,
+  abbr={Report},
+  title={Semi-Online Prophet Inequalities},
+  author={Agarwal, Divyanshu and Utsav},
+  institution={IIT Delhi, B.Tech project (advisor: Prof. Ashish Chiplunkar)},
   year={2024},
-  selected={true},
-  abstract={Improved the SOTA guarantee for the semi-online multi-selection prophet algorithm from 1-1/2e to 1-o(1). Tackled the problem of devising an optimal strategy to lend an item for a fixed number of days with iid buyer prices.}
+  month={May},
+  pdf={https://github.com/div652/Prophet-Inequalties/blob/main/Semi_Online_Problem.pdf},
+  website={/projects/prophet-inequalities/},
+  abstract={Values can only be probed with threshold queries. Shows that a published IID algorithm claimed to be 1-o(1)-competitive achieves at most 1-1/(2e), gives a re-bucketing that restores 1-o(1), and constructs a 3-point, 2-variable instance bounding every algorithm by 0.9 in the non-IID single-query setting.}
+}
+
+@techreport{agarwal2024overtime,
+  abbr={Report},
+  title={Prophet Inequalities Over Time},
+  author={Agarwal, Divyanshu},
+  institution={IIT Delhi, B.Tech project (advisor: Prof. Ashish Chiplunkar)},
+  year={2024},
+  month={January},
+  pdf={https://github.com/div652/IID-Prophet-Inequality-OverTime/blob/main/Report_Divyanshu.pdf},
+  website={/projects/prophet-inequalities/},
+  abstract={Studies the IID prophet inequality over time (renting a room to daily bidders). Shows CR_n >= CR*(1-1/n), proves approximate stochastic dominance is equivalent to competitiveness via LP duality, and reduces the best quantile-threshold policy to a nonlinear ODE boundary-value problem.}
 }

@@ -1,0 +1,15 @@
+{%- comment -%} Link row for one project. Param: p (entry from _data/projects.yml), show_page (bool) {%- endcomment -%}
+<div class="pf-links">
+  {%- for l in include.p.links -%}
+    <a href="{{ l.url }}" target="_blank" rel="noopener">
+      {{- l.name }}
+      <i class="fa-solid fa-arrow-up-right-from-square fa-xs"></i
+    ></a>
+  {%- endfor -%}
+  {%- if include.show_page and include.p.page -%}
+    <a href="{{ include.p.page | relative_url }}">Details →</a>
+  {%- endif -%}
+  {%- if include.p.links.size == 0 and include.p.page == null -%}
+    <span class="pf-muted">no public code</span>
+  {%- endif -%}
+</div>

@@ -1,0 +1,42 @@
+# Timeline on the home page, newest first. Source: resume_grad_updated.tex (Nov 2026).
+- dates: Aug 2026 – now
+  role: Research SDE II
+  org: Microsoft Research India
+  url: https://www.microsoft.com/en-us/research/lab/microsoft-research-india/
+  place: Bangalore
+  detail: >-
+    Reasoning &amp; Verification team. Learned verifiers and policy-graph harnesses for LLM agents;
+    built the team's shared benchmark infrastructure (7 researchers).
+
+- dates: Sep 2024 – Aug 2026
+  role: ML Engineer
+  org: Samsung Electronics HQ
+  place: Suwon, Korea
+  detail: >-
+    Visual Display Division, AI &amp; Big Data Lab. Technical lead for TV-IoT sensor ML models; led 4
+    cross-office projects across Delhi, Nanjing and Seoul with 15+ engineers.
+
+- dates: Jun – Aug 2023
+  role: Software Engineering Intern
+  org: Samsung Electronics HQ
+  place: Suwon, Korea
+  detail: Exercise recognition with LSTM+attention (85% → 92%); refactored Tizen's XR framework.
+
+- dates: Sep – Dec 2022
+  role: Exchange student
+  org: University of Waterloo
+  place: Canada
+  detail: 92.4% aggregate. Selected 1st among 1200+ eligible IIT Delhi sophomores.
+
+- dates: May – Aug 2022
+  role: Research Intern, HAL group
+  org: University of Wisconsin–Madison
+  detail: Calibrated gem5's GPU cache latencies against AMD GCN hardware (Prof. Matt Sinclair).
+
+- dates: 2020 – 2024
+  role: B.Tech, Computer Science &amp; Engineering
+  org: Indian Institute of Technology Delhi
+  place: New Delhi
+  detail: >-
+    Ranked 9th of 109 in CSE. Research with Prof. Parag Singla and Prof. Ashish Chiplunkar. Teaching
+    assistant for Introduction to Computer Science (600+ students).

@@ -1,0 +1,6 @@
+{%- comment -%} Tag pills. Param: p {%- endcomment -%}
+<div class="pf-tags">
+  {%- for t in include.p.tags -%}
+    <span class="pf-tag{% if t == 'ongoing' %} pf-tag-ongoing{% elsif t == 'private code' %} pf-tag-private{% endif %}">{{ t }}</span>
+  {%- endfor -%}
+</div>

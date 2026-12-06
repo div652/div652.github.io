@@ -2,14 +2,15 @@
 layout: page
 permalink: /cv/
 title: CV
+description: Updated 30 November 2026.
 nav: true
-nav_order: 5
+nav_order: 4
 ---
 
-<div class="cv-buttons text-center mb-4">
-  <a href="{{ '/assets/pdf/Divyanshu_AI_CV.pdf' | relative_url }}" class="btn z-depth-1 form-control" target="_blank" style="width: auto; display: inline-block; margin-right: 10px;">Download AI CV</a>
-  <a href="{{ '/assets/pdf/Divyanshu_CV__SWE.pdf' | relative_url }}" class="btn z-depth-1 form-control" target="_blank" style="width: auto; display: inline-block; margin-right: 10px;">Download SWE CV</a>
-  <a href="{{ '/assets/pdf/Divyanshu_Quant_SWE.pdf' | relative_url }}" class="btn z-depth-1 form-control" target="_blank" style="width: auto; display: inline-block;">Download Quant SWE CV</a>
+<div class="text-center mb-4">
+  <a href="{{ '/assets/pdf/Divyanshu_Agarwal_CV.pdf' | relative_url }}" class="btn z-depth-1" target="_blank">
+    <i class="fa-solid fa-file-pdf"></i> Download CV (PDF)
+  </a>
 </div>
 
-<embed src="{{ '/assets/pdf/Divyanshu_AI_CV.pdf' | relative_url }}" type="application/pdf" width="100%" height="900px" style="border: none; border-radius: 5px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);" />
+<embed src="{{ '/assets/pdf/Divyanshu_Agarwal_CV.pdf' | relative_url }}" type="application/pdf" width="100%" height="900px" style="border: none; border-radius: 5px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);" />

@@ -4,8 +4,12 @@ github_users:
 repo_description_lines_max: 2
 
 github_repos:
-  - div652/Prophet-Inequalities
-  - div652/CompilerDesign
+  - div652/policy-graph-harnesses
+  - div652/evo-harness
+  - div652/GPT-2
+  - div652/gre-vocab
+  - div652/LLMime
+  - div652/Prophet-Inequalties
+  - div652/IID-Prophet-Inequality-OverTime
   - div652/CNN_FromScratch
-  - div652/CineBase
-  - div652/MazeMania
+  - div652/CineBase__Database-Backed-Webapp

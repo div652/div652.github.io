@@ -1,0 +1,462 @@
+# Single source of truth for every project shown on the site.
+# Rendered by _includes/portfolio/*.liquid on the home page (/) and /projects/.
+#
+# Fields
+#   id        unique slug (also the HTML anchor)
+#   title     card title
+#   year      shown as-is ("2026", "2023–24")
+#   sort      YYYY-MM, newest first within a category
+#   category  one of the keys in _data/project_categories.yml
+#   featured  true = big card in "featured work" on the home page
+#   stat / stat_caption  the headline number on the card
+#   summary   1–2 sentences: what it is
+#   result    1 sentence: what came out of it (optional)
+#   tags      short labels; "ongoing" and "private code" get special colours
+#   page      internal detail page under /projects/ (optional)
+#   links     list of {name, url}
+#
+# Rule: every number here must come from a report, results file or the CV
+# (see AGENT_CONTEXT.md, "Facts and sources").
+
+# ---------------------------------------------------------------- agents
+- id: invariant-miner
+  title: invariant-miner
+  year: "2026"
+  sort: "2026-11"
+  category: agents
+  featured: true
+  stat: "30.8 → 40.2%"
+  stat_caption: APEX-Agents pass rate, 160 held-out tasks
+  summary: >-
+    Daikon-style invariant inference for LLM agents: mine observation → action rules that hold on
+    passing runs and break on failing ones, then enforce them as guidelines plus a finish-time
+    verifier that sends the agent back with feedback.
+  result: >-
+    Rules mined from just 13 training tasks lifted the held-out APEX-Agents pass rate from 30.8% to
+    40.2% (+9.4 points, 95% CI [+4.6, +14.4]; 160 tasks × 3).
+  tags: [verification, agents, ongoing]
+  page: /projects/invariant-miner/
+  links:
+    - { name: Code, url: "https://github.com/div652/invariant-miner" }
+
+- id: policy-graph
+  title: Policy-graph harnesses for τ²-bench
+  year: "2026"
+  sort: "2026-10"
+  category: agents
+  featured: true
+  stat: "46.7 → 87.5%"
+  stat_caption: τ²-bench Telecom, 40 held-out tasks
+  summary: >-
+    Small models break policy when they must both talk to the customer and make decisions. Here
+    every decision lives in a typed policy-state graph built offline with a frontier model; the
+    small model only interprets the customer's replies.
+  result: >-
+    GPT-5.4-mini went from 46.7% (non-graph) to 87.5% on the held-out Telecom test set (40 tasks × 3).
+  tags: [agents, small models, open source]
+  page: /projects/policy-graph-harnesses/
+  links:
+    - { name: Code, url: "https://github.com/div652/policy-graph-harnesses" }
+    - { name: Methodology, url: "https://github.com/div652/policy-graph-harnesses/blob/main/docs/methodology.md" }
+
+- id: dsh-bench-harness
+  title: Shared benchmark harness (dsh-bench-harness)
+  year: "2026"
+  sort: "2026-11"
+  category: agents
+  stat: "43.75%"
+  stat_caption: APEX-Agents reproduction vs 43.0% leaderboard
+  summary: >-
+    The team's benchmark-independent harness that 7 researchers branch from: the agent runs on the
+    host, its tools in a rootless container per task, and each benchmark adds only an adapter.
+  result: >-
+    Runs APEX-Agents, Harvey LAB and JobBench on shared splits; reproduced the published
+    APEX-Agents number (43.75% vs 43.0%).
+  tags: [infrastructure, private code]
+  page: /projects/harness-infrastructure/
+  links: []
+
+- id: evo-harness
+  title: evo-harness
+  year: "2026"
+  sort: "2026-10"
+  category: agents
+  stat: "AHE · RRSI"
+  stat_caption: harness-evolution algorithms, any benchmark
+  summary: >-
+    A runner that evolves file-based agent harnesses: plug in a base harness, a benchmark adapter
+    and a search algorithm; it checkpoints every candidate, selects on validation and tests against
+    the base.
+  result: Ships two published algorithms, AHE and RRSI, behind one interface.
+  tags: [harness evolution, open source]
+  page: /projects/harness-infrastructure/
+  links:
+    - { name: Code, url: "https://github.com/div652/evo-harness" }
+
+# ---------------------------------------------------------------- LLMs & deep learning
+- id: gpt2
+  title: GPT-2 from scratch
+  year: "2026"
+  sort: "2026-05"
+  category: llm
+  featured: true
+  stat: "~38×"
+  stat_caption: training throughput, 3.6k → 138k tok/s
+  summary: >-
+    Reimplemented GPT-2 (124M) in PyTorch, following Karpathy's build-nanogpt, trained it on the
+    10B-token FineWeb-edu set on 8 GPUs with DDP, and logged every speed-up step by step.
+  result: >-
+    33.24% on HellaSwag after ~40B training tokens. Throughput went from 3,650 to 138,252 tokens/s:
+    a cloud GPU, then TF32, BF16, torch.compile, Flash Attention and a power-of-2 vocabulary (9.5×
+    from software alone). A memory estimator picks the batch size per GPU.
+  tags: [pretraining, distributed, performance]
+  page: /projects/gpt-2/
+  links:
+    - { name: Code, url: "https://github.com/div652/GPT-2" }
+
+- id: cnn-scratch
+  title: CNN from scratch (CIFAR-10)
+  year: "2023"
+  sort: "2023-04"
+  category: llm
+  stat: "62.4% / 71.8%"
+  stat_caption: NumPy / PyTorch accuracy
+  summary: >-
+    A 3-layer CNN (127k parameters) written in NumPy — convolution, pooling, Adam, cosine LR — then
+    a ~220k-parameter PyTorch version with augmentation and GPU training.
+  tags: [deep learning, course]
+  links:
+    - { name: Code, url: "https://github.com/div652/CNN_FromScratch" }
+
+# ---------------------------------------------------------------- neuro-symbolic
+- id: spg
+  title: Sketch-Plan-Generalize
+  year: "2023–24"
+  sort: "2024-02"
+  category: nesy
+  featured: true
+  stat: "5.7% vs 42–75%"
+  stat_caption: drop in IoU on larger, unseen structures
+  summary: >-
+    A neuro-symbolic method that learns spatial concepts like towers and staircases from three robot
+    demonstrations: an LLM sketches the concept, MCTS plans grounded actions, and GPT-4 generalises
+    the plan into a reusable program.
+  result: >-
+    On larger, unseen complex structures, IoU drops 5.7% for SPG versus 41.6% (GPT-4V), 53.9%
+    (GPT-4) and 74.7% (diffusion baseline). My part included a 50k+ sample PyBullet dataset,
+    generated 12× faster by parallelising the pipeline. ICML 2025 workshop paper.
+  tags: [neuro-symbolic, robotics, paper]
+  page: /projects/sketch-plan-generalize/
+  links:
+    - { name: arXiv, url: "https://arxiv.org/abs/2404.07774" }
+    - { name: Data generator, url: "https://github.com/div652/nsrm_data_gen" }
+
+# ---------------------------------------------------------------- theory
+- id: semi-online-prophet
+  title: Semi-online prophet inequalities
+  year: "2024"
+  sort: "2024-05"
+  category: theory
+  featured: true
+  stat: "1 − 1/(2e)"
+  stat_caption: the true ceiling of a published "1 − o(1)" algorithm
+  summary: >-
+    When values can only be probed with threshold queries, how close can you get to a prophet? Found
+    a flaw in the analysis of Hoefer et al.'s IID algorithm, showed it achieves at most 1 − 1/(2e),
+    and re-bucketed it to restore 1 − o(1).
+  result: >-
+    Also a 3-point, 2-variable instance that caps every algorithm at 0.9 in the non-IID,
+    single-query setting.
+  tags: [theory, online algorithms]
+  page: /projects/prophet-inequalities/
+  links:
+    - { name: Report (PDF), url: "https://github.com/div652/Prophet-Inequalties/blob/main/Semi_Online_Problem.pdf" }
+
+- id: prophet-over-time
+  title: Prophet inequalities over time
+  year: "2023–24"
+  sort: "2024-01"
+  category: theory
+  stat: "ODE"
+  stat_caption: best threshold policy as a boundary-value problem
+  summary: >-
+    Renting a room to i.i.d. daily bidders (Abels et al., EC'23). Showed CRₙ ≥ CR*(1 − 1/n), proved
+    approximate stochastic dominance is equivalent to competitiveness via LP duality, and reduced
+    the best quantile-threshold policy to a nonlinear ODE.
+  tags: [theory, optimal stopping]
+  page: /projects/prophet-inequalities/
+  links:
+    - { name: Report (PDF), url: "https://github.com/div652/IID-Prophet-Inequality-OverTime/blob/main/Report_Divyanshu.pdf" }
+
+# ---------------------------------------------------------------- industry
+- id: samsung-camera-iot
+  title: Camera IoT service
+  year: "2024–26"
+  sort: "2026-06"
+  category: industry
+  stat: "60M+"
+  stat_caption: devices served
+  summary: 30-fps live streaming with on-device object detection for Samsung displays.
+  tags: [Samsung, on-device]
+  page: /projects/samsung/
+  links: []
+
+- id: samsung-iot-sensors
+  title: SmartThings TV IoT Sensors app
+  year: "2024–26"
+  sort: "2026-05"
+  category: industry
+  stat: "200M+"
+  stat_caption: users, 300+ TV software models
+  summary: >-
+    Feature owner (C++) for the sensor capability APIs — HueSync, sound, light — and their defect
+    resolution across 300+ software models.
+  tags: [Samsung, C++]
+  page: /projects/samsung/
+  links: []
+
+- id: samsung-sed
+  title: Sound-event model compression
+  year: "2024–26"
+  sort: "2026-04"
+  category: industry
+  stat: "22.3 → 13.7 MB"
+  stat_caption: MobileNet-v1, mixed-precision quantization
+  summary: Shrank a MobileNet-v1 sound-event detector for TVs with mixed-precision quantization.
+  tags: [Samsung, quantization]
+  page: /projects/samsung/
+  links: []
+
+- id: samsung-landmarks
+  title: Landmark recognition for Tizen XR
+  year: "2024–26"
+  sort: "2026-03"
+  category: industry
+  stat: "78.5%"
+  stat_caption: accuracy on 250+ landmarks, on-device
+  summary: On-device EfficientDet that recognises 250+ landmarks.
+  tags: [Samsung, vision]
+  page: /projects/samsung/
+  links: []
+
+- id: samsung-keybert
+  title: Keyword extraction by distillation
+  year: "2024–26"
+  sort: "2026-02"
+  category: industry
+  stat: "0.438 → 0.485"
+  stat_caption: mAP
+  summary: Knowledge distillation to improve KeyBERT-based sentence keyword extraction.
+  tags: [Samsung, NLP]
+  page: /projects/samsung/
+  links: []
+
+- id: samsung-presence
+  title: User-presence detection dataset
+  year: "2024–26"
+  sort: "2026-01"
+  category: industry
+  stat: "100+ hrs"
+  stat_caption: of PCM audio, 1k positive / 10k negative samples
+  summary: Built the dataset for detecting whether a user is present near the TV.
+  tags: [Samsung, data]
+  page: /projects/samsung/
+  links: []
+
+- id: samsung-exercise
+  title: Exercise recognition (internship)
+  year: "2023"
+  sort: "2023-08"
+  category: industry
+  stat: "85 → 92%"
+  stat_caption: accuracy, LSTM + attention
+  summary: >-
+    LSTM+attention on ~1.3k UCF-101 clips with MediaPipe poses; frame interpolation lifted accuracy,
+    and a real-time OpenCV app gives pose feedback.
+  tags: [Samsung, video]
+  page: /projects/samsung/
+  links: []
+
+# ---------------------------------------------------------------- systems & hardware
+- id: gem5
+  title: Calibrating gem5's GPU caches
+  year: "2022"
+  sort: "2022-08"
+  category: systems
+  stat: "~60% → 10%"
+  stat_caption: L1/L2 latency error vs real AMD GPUs
+  summary: >-
+    Research internship at UW–Madison (Prof. Matt Sinclair): 18+ microbenchmarks isolating each level
+    of the GPU memory hierarchy on real AMD GCN GPUs and in gem5, then recalibrated gem5's latencies.
+  tags: [architecture, research]
+  links: []
+
+- id: cinebase
+  title: CineBase
+  year: "2023"
+  sort: "2023-04"
+  category: systems
+  stat: "30 s → <2 s"
+  stat_caption: search latency over 106M rows
+  summary: >-
+    PostgreSQL-backed movie app and recommender over the full IMDb dataset (106.2M records,
+    normalised from 8.3 to 5.2 GB). With Anaad Kaur and Kartik Sharma.
+  tags: [databases, course]
+  links:
+    - { name: Code, url: "https://github.com/div652/CineBase__Database-Backed-Webapp" }
+
+- id: arm-multicycle
+  title: Multi-cycle ARM processor
+  year: "2022"
+  sort: "2022-04"
+  category: systems
+  stat: "~50"
+  stat_caption: ARM instructions, 15+ VHDL modules
+  summary: A multi-cycle ARM processor in VHDL (ALU, multiplier, registers, control FSM), validated with testbenches in Quartus.
+  tags: [hardware, course]
+  links:
+    - { name: Code, url: "https://github.com/div652/Multicycle-Data-Path" }
+
+- id: os161
+  title: OS/161 kernel
+  year: "2022"
+  sort: "2022-12"
+  category: systems
+  stat: "OS/161"
+  stat_caption: University of Waterloo, CS350
+  summary: Kernel assignments on OS/161 — synchronization primitives and problems, and process system calls.
+  tags: [operating systems, course]
+  links:
+    - { name: Code, url: "https://github.com/div652/CS350-OperatingSystems" }
+
+- id: rollerball
+  title: RollerBall game bot
+  year: "2023"
+  sort: "2023-10"
+  category: systems
+  stat: "α-β"
+  stat_caption: minimax with a board-hash cache
+  summary: Game-playing bot in C++ (minimax, alpha-beta pruning) plus a two-player GUI. With Rishita Agarwal.
+  tags: [game AI, course, private code]
+  links: []
+
+- id: ktruss
+  title: Parallel k-truss enumeration
+  year: "2023"
+  sort: "2023-03"
+  category: systems
+  stat: "MPI + OpenMP"
+  stat_caption: distributed graph mining
+  summary: k-truss enumeration parallelised with MPI and OpenMP.
+  tags: [parallel computing, course, private code]
+  links: []
+
+- id: while-compiler
+  title: WHILE-language compiler
+  year: "2022"
+  sort: "2022-04"
+  category: systems
+  stat: "ML-Lex/Yacc"
+  stat_caption: parser + stack machine in Standard ML
+  summary: Lexer, parser and type checks for the WHILE language, plus a stack machine that executes the AST.
+  tags: [compilers, course]
+  links:
+    - { name: Code, url: "https://github.com/div652/CompilerDesign" }
+
+- id: mazemania
+  title: IITD MazeMania
+  year: "2022"
+  sort: "2022-03"
+  category: systems
+  stat: "80k tiles"
+  stat_caption: IIT Delhi campus, 2-player over UDP
+  summary: Two-player online game in C++/SDL2 over UDP, on a tile map of the IIT Delhi campus. With Kushal Kumar Gupta.
+  tags: [games, networking, course]
+  links:
+    - { name: Code, url: "https://github.com/div652/IITD-MazeMania" }
+
+- id: uart
+  title: UART on an FPGA
+  year: "2022"
+  sort: "2022-02"
+  category: systems
+  stat: "Artix-7"
+  stat_caption: receiver, transmitter, BRAM, display
+  summary: Asynchronous serial transfer on an FPGA, designed, synthesised and programmed with Vivado. With Tanish.
+  tags: [hardware, course]
+  links:
+    - { name: Code, url: "https://github.com/div652/Universal-Asynchronous-Receiver-Transmitter" }
+
+- id: ds-coin
+  title: DS-Coin
+  year: "2022"
+  sort: "2022-01"
+  category: systems
+  stat: "Merkle trees"
+  stat_caption: authenticated blockchain in Java
+  summary: A toy cryptocurrency with Merkle-tree-authenticated transaction blocks, in honest and malicious variants.
+  tags: [data structures, course, private code]
+  links: []
+
+# ---------------------------------------------------------------- tools & side projects
+- id: gre-vocab
+  title: GRE vocab
+  year: "2026"
+  sort: "2026-10"
+  category: tools
+  stat: "1,112"
+  stat_caption: word cards
+  summary: >-
+    Word cards generated by Claude to a hand-calibrated format, checked by a linter, with a quiz
+    generator and an offline flashcard app for web and Android.
+  tags: [LLM tooling]
+  links:
+    - { name: Code, url: "https://github.com/div652/gre-vocab" }
+
+- id: llmime
+  title: LLMime
+  year: "2026"
+  sort: "2026-06"
+  category: tools
+  stat: "Ctrl+V"
+  stat_caption: LLM Markdown → native note blocks
+  summary: >-
+    A clipboard daemon that turns an LLM's Markdown (LaTeX, code) into native, editable Slite blocks
+    when you paste. Linux and Windows.
+  tags: [desktop, Python]
+  links:
+    - { name: Code, url: "https://github.com/div652/LLMime" }
+
+- id: team-tambola
+  title: Team Tambola
+  year: "2026"
+  sort: "2026-11"
+  category: tools
+  stat: "live"
+  stat_caption: multiplayer on phones
+  summary: Real-time tambola for team events — Node.js, server-sent events, QR-code join and a live leaderboard.
+  tags: [web, private code]
+  links: []
+
+- id: snake
+  title: Snake
+  year: "2026"
+  sort: "2026-02"
+  category: tools
+  stat: "50 × 100"
+  stat_caption: wrap-around grid
+  summary: Browser snake game with wrap-around walls, vibe-coded with Antigravity.
+  tags: [web, game]
+  links:
+    - { name: Code, url: "https://github.com/div652/snake_game" }
+
+- id: note-recognition
+  title: Musical note recognition
+  year: "2022"
+  sort: "2022-03"
+  category: systems
+  stat: "FFT"
+  stat_caption: pitch extraction in MATLAB
+  summary: Filters background noise, detects note events and extracts pitch from the FFT spectrum to recognise musical notes (Prof. Abhishek Dixit).
+  tags: [signal processing, course]
+  links: []

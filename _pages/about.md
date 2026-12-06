@@ -1,18 +1,27 @@
 ---
-layout: about
+layout: home
 title: about
 permalink: /
+
+thesis: I build verifiers that let LLM agents check themselves at run time.
 subtitle: >
-  ML Engineer & Technical Lead at <a href='https://www.samsung.com/'>Samsung Electronics</a>. Suwon-si, South Korea. Contacts: <a href='mailto:div652@gmail.com'>Email</a>, <a href='mailto:divyanshu.agarwal@alumni.iitd.ac.in'>IITD Email</a>, <a href='https://wa.me/919996707652'>WhatsApp (+91-9996707652)</a>, <a href='tel:+821027934506'>Call/Kakao (+82-10-2793-4506)</a>, <a href='https://www.linkedin.com/in/div652/'>LinkedIn</a>, <a href='https://github.com/div652'>GitHub</a>. Motto: Deeply passionate about pushing the boundaries of research in computer science.
+  Research SDE II at <a href="https://www.microsoft.com/en-us/research/lab/microsoft-research-india/">Microsoft Research India</a>
+  (Reasoning &amp; Verification), Bangalore. Previously ML Engineer at Samsung Electronics HQ, Korea.
+  B.Tech in Computer Science, IIT Delhi.
+
+hero_links:
+  - { name: GitHub, url: "https://github.com/div652", icon: "fa-brands fa-github" }
+  - { name: LinkedIn, url: "https://www.linkedin.com/in/div652/", icon: "fa-brands fa-linkedin" }
+  - { name: Email, url: "mailto:div652@gmail.com", icon: "fa-solid fa-envelope" }
+  - { name: CV, url: "/cv/", icon: "fa-solid fa-file-lines" }
+
+now: >
+  building <a href="/projects/invariant-miner/">invariant-miner</a>: mining invariants from passing and
+  failing agent runs, in the spirit of Daikon, and wiring the important ones into the harness as verifiers.
 
 profile:
-  align: right
-  image: prof_pic.jpg
-  image_circular: false # crops the image to make it circular
-  more_info: >
-    <p>IIT Delhi Alumni</p>
-    <p>ML Engineer & Technical Lead at Samsung Electronics</p>
-    <p>Suwon-si, South Korea</p>
+  image: prof_pic_portrait.jpg
+  alt: Divyanshu Agarwal
 
 selected_papers: true # includes a list of papers marked as "selected={true}"
 social: true # includes social icons at the bottom of the page
@@ -28,18 +37,19 @@ latest_posts:
   limit: 3 # leave blank to include all the blog posts
 ---
 
-I am an ML Engineer & Technical Lead at Samsung Electronics (VD Division - AI & Big Data Lab) in Suwon-si, South Korea. I lead cross-office projects across Delhi, Nanjing, and Seoul, focusing on scalable on-device AI, computer vision, and IoT solutions. I am deeply passionate about pushing the boundaries of research in computer science.
+My research bet is that verifiers around an LLM make it both more compliant and cheaper to run: if a check
+flags the moment an agent breaks a rule, the agent can think harder only on its mistakes, instead of paying for
+extra test-time compute everywhere. The open question is where such verifiers come from when nobody has written
+the policy down. My answer is to mine them from the agent's own trajectories, the way
+[Daikon](https://plse.cs.washington.edu/daikon/) infers invariants from a program's execution traces.
 
-### Education & Academic Excellence
+Before Microsoft Research I spent two years as an ML engineer at Samsung's headquarters in Korea, shipping
+on-device vision and audio models for TVs. At IIT Delhi I worked on neuro-symbolic concept learning
+([Sketch-Plan-Generalize](/projects/sketch-plan-generalize/)) with Prof. Parag Singla, and on
+[prophet inequalities](/projects/prophet-inequalities/) with Prof. Ashish Chiplunkar.
 
-I hold a B.Tech. in Computer Science and Engineering from the **Indian Institute of Technology (IIT), Delhi** (2020 - 2024), where I graduated with an exceptional GPA of **9.76/10**. I was awarded the IIT Delhi Merit Prize and the Endowment Merit Scholarship for being in the top 7% of my class. During Fall 2022, I studied as an exchange student at the University of Waterloo, ranking 1st among over 1200 selected peers. Before university, I secured All India Rank 3 in JEE Mains (100 percentile) and AIR 97 in JEE Advanced.
+**Interests:** neuro-symbolic AI · run-time verification of agents · specification mining · agent harnesses ·
+online algorithms.
 
-### Professional & Research Experience
-
-- **Samsung Electronics (HQ, South Korea)** _(Sep 2024 - Present)_: As a Technical Lead, I manage sensor capability APIs for SmartThings TV IoT, serving 200M+ users globally. I built a Camera IoT service with 30-fps live-streaming and on-device object detection, optimized MobileNet-v1 via quantization, and improved Sentence Keyword Extraction using knowledge distillation. During my internship here _(Summer 2023)_, I developed an LSTM+Attention Exercise Recognition model with 92% accuracy. Currently, my work heavily involves the Extended Reality (XR) framework team, providing scalable AI solutions utilizing LLMs as APIs for platform developers.
-- **Undergraduate Research & Mentorship**: I worked with Prof. Parag Singla on a Neuro-Symbolic Concept Learner (NSCL), learning generalizable concepts from few-shot demonstrations, leading to an ICRA 2026 submission. I also researched under Prof. Ashish Chiplunkar & Prof. Rohit Vaish on Prophet Inequalities, improving the SOTA guarantee for semi-online multi-selection algorithms. Additionally, I served as a **Teaching Assistant** for _Introduction to Computer Science (COL100)_ for an entire year (Jan '24 - Dec '24), mentoring and grading over 600 students, and earlier acted as an Academic Mentor to incoming freshmen.
-- **University of Wisconsin-Madison** _(Summer 2022)_: As a research intern in the HAL Research Group, I profiled the Gem5 system-level simulator, identifying and rectifying simulation inaccuracies in GPU cache behavior.
-
-### Beyond Tech
-
-I enjoy exploring a wide range of hobbies and ideas. I am interested in world politics, reading philosophical and modern fiction, playing the acoustic guitar, alternative rock music, running (5-10k), cycling, and strength training. Finally, I absolutely love playing daily word games (Scrabble, Wordle, Connections) and hacking together small browser games!
+Outside work I read about world politics, philosophy and modern fiction, play the acoustic guitar, run and
+cycle, and never miss the daily word games.

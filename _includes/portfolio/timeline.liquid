@@ -1,0 +1,19 @@
+<div class="pf-timeline">
+  {%- for e in site.data.experience -%}
+    <div class="pf-tl-item">
+      <div class="pf-tl-dates">{{ e.dates }}</div>
+      <div class="pf-tl-role">
+        {{ e.role }} ·
+        {% if e.url -%}
+          <a href="{{ e.url }}" target="_blank" rel="noopener">{{ e.org }}</a>
+        {%- else -%}
+          {{- e.org -}}
+        {%- endif %}
+        {%- if e.place -%}
+          <span class="pf-muted">, {{ e.place }}</span>
+        {%- endif -%}
+      </div>
+      <div class="pf-tl-detail">{{ e.detail }}</div>
+    </div>
+  {%- endfor -%}
+</div>

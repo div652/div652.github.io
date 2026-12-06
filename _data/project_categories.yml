@@ -1,0 +1,23 @@
+# Order here = order of filter chips and of sections on /projects/.
+# color: accent used for the card's category stripe (works in light and dark mode).
+- key: agents
+  name: Agents & verification
+  color: "#b509ac"
+- key: llm
+  name: LLMs & deep learning
+  color: "#2a6fdb"
+- key: nesy
+  name: Neuro-symbolic AI
+  color: "#0f8a6a"
+- key: theory
+  name: Theory
+  color: "#c26a0e"
+- key: industry
+  name: Industry (Samsung)
+  color: "#5b5bd6"
+- key: systems
+  name: Systems & hardware
+  color: "#6b7280"
+- key: tools
+  name: Tools & side projects
+  color: "#d1425c"
