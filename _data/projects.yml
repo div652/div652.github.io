@@ -188,6 +188,20 @@
   links:
     - { name: Report (PDF), url: "https://github.com/div652/IID-Prophet-Inequality-OverTime/blob/main/Report_Divyanshu.pdf" }
 
+- id: prophet-shortlists
+  title: Prophet inequalities with shortlists
+  year: "2022"
+  sort: "2022-08"
+  category: theory
+  stat: "SURA"
+  stat_caption: IIT Delhi summer research award, with Akarsh Jain
+  summary: >-
+    i.i.d. prophet problem where you may shortlist k values and keep the best ℓ. Removed a factor of
+    ℓ from Ezra et al.'s overbooking bound, and reduced a rising-threshold rule to counting records in
+    a random permutation.
+  tags: [theory, optimal stopping]
+  page: /projects/prophet-inequalities/#shortlists
+
 # ---------------------------------------------------------------- industry
 - id: samsung-camera-iot
   title: Camera IoT service

@@ -1,7 +1,7 @@
 ---
 layout: page
 title: Prophet inequalities
-description: Optimal stopping with limited information · B.Tech projects with Prof. Ashish Chiplunkar, IIT Delhi · Aug 2023 – May 2024
+description: Optimal stopping with limited information · research with Prof. Ashish Chiplunkar, IIT Delhi · Jun 2022 – May 2024
 permalink: /projects/prophet-inequalities/
 importance: 6
 category: theory
@@ -15,7 +15,7 @@ category: theory
 <div class="pf-tldr">
 <b>The setting.</b> Random values arrive one by one from known distributions and you must decide, irrevocably, when to
 stop. A <i>prophet</i> sees everything in advance; a prophet inequality bounds how much of the prophet's value an online
-algorithm can guarantee (its competitive ratio). I worked on two variants.
+algorithm can guarantee (its competitive ratio). I worked on three variants.
 </div>
 
 ### 1. Semi-online selection with threshold queries (May 2024, with Utsav)
@@ -45,6 +45,27 @@ bounds, I:
   competitive ratio.
 
 The ODE itself is left unsolved in the report.
+
+### 3. Prophet inequalities with shortlists (Jun – Aug 2022, with Akarsh Jain) {#shortlists}
+
+My first research project, with Prof. Ashish Chiplunkar and Prof. Rohit Vaish. It won IIT Delhi's **Summer
+Undergraduate Research Award (SURA) 2022**. The values are i.i.d., and the algorithm may shortlist up to k of them
+online and keep the best ℓ at the end: k = 1 is the classic online problem, k = n is fully offline. Overbooking a
+flight is the everyday version.
+
+- **Exact thresholds for a shortlist of 2.** We wrote the optimal policy as a dynamic program. With
+  θ(a) = a + ∫<sub>a</sub><sup>∞</sup>(1 − F), the expected value after shortlisting x with i items left is
+  θ<sup>i</sup>(x), which gives the optimal thresholds. They stay as integrals of F, with no closed form.
+- **A continuous-time model.** We reproduced the calculus-of-variations analysis of the classic i.i.d. prophet problem
+  and extended its threshold equations to shortlists. The shortlist version could not be closed.
+- **A tighter overbooking bound.** In the proof for Ezra, Feldman and Nehama's single-sample ℓ-out-of-k algorithm,
+  one step lower-bounds a sum by 1/2 when it is at least min(i, ℓ)/2. Tightening it removes the factor ℓ from the
+  guarantee: 1 − 4e<sup>−(k−ℓ)²/32k</sup> instead of 1 − 4ℓ·e<sup>−(k−ℓ)²/32k</sup>, so a shorter shortlist reaches
+  the same ratio.
+- **A discrete reduction.** For i.i.d. values, a rule that raises its threshold to each value it accepts only ever
+  accepts the records (running maxima) of a random permutation, about ln n of them. This suggests a shortlist of
+  about log n is enough. We derived the recurrence nB(n, k) = B(n−1, k−1) + (n−1)B(n−1, k) for the chance of more
+  than k records.
 
 <p class="pf-muted">This work taught me LP duality and stochastic dominance, and led me to ask how to learn good policies
 for long-horizon problems from data, which is what pulled me toward neuro-symbolic AI.</p>
