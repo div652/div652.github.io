@@ -1581,7 +1581,7 @@ ninja.data = [{
               window.location.href = "/projects/policy-graph-harnesses/";
             },},{id: "projects-prophet-inequalities",
           title: 'Prophet inequalities',
-          description: "Optimal stopping with limited information · B.Tech projects with Prof. Ashish Chiplunkar, IIT Delhi · Aug 2023 – May 2024",
+          description: "Optimal stopping with limited information · research with Prof. Ashish Chiplunkar, IIT Delhi · Jun 2022 – May 2024",
           section: "Projects",handler: () => {
               window.location.href = "/projects/prophet-inequalities/";
             },},{id: "projects-samsung-electronics-hq",
